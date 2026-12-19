@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة الريمي للنظافة واللمعان وتأجير الرافعات</title>
+    <style>
+        :root {
+            --primary: #0066cc;
+            --secondary: #00d2ff;
+            --accent: #ffcc00;
+            --dark: #0a192f;
+            --light: #f8fafc;
+            --whatsapp: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        @keyframes flashPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 25px 10px rgba(0, 210, 255, 0.35);
+                transform: scale(1.03);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 210, 255, 0);
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shineSweep {
+            0% { left: -100%; }
+            25% { left: 120%; }
+            100% { left: 120%; }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.6); }
+        }
+
+        @keyframes whatsappFlash {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.85);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* الهيدر العلوي */
+        header {
+            background: rgba(10, 25, 47, 0.96);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 55px;
+            width: auto;
+            background: #fff;
+            padding: 4px 8px;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            color: #fff;
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .header-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            animation: flashPulse 2s infinite;
+        }
+
+        /* البانر الرئيسي: الصورة تملأ الشاشة بالكامل وتظهر معالمها بوضوح مع توسيط الكتابة */
+        .hero-banner {
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            background-color: var(--dark);
+            background-image: 
+                radial-gradient(circle at center, rgba(10, 25, 47, 0.58) 0%, rgba(10, 25, 47, 0.32) 60%, rgba(10, 25, 47, 0.55) 100%),
+                url('banner.jpg');
+            background-size: 100% 100%, cover;
+            background-position: center center, center 35%;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 130px 20px 70px;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .sparkle-dot {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(circle, #fff 20%, var(--secondary) 60%, transparent 75%);
+            border-radius: 50%;
+            animation: sparkle 2.4s infinite ease-in-out;
+            z-index: 1;
+        }
+        .s1 { top: 22%; right: 18%; animation-delay: 0.2s; }
+        .s2 { top: 38%; left: 14%; animation-delay: 0.9s; width: 24px; height: 24px; }
+        .s3 { bottom: 28%; right: 26%; animation-delay: 1.5s; }
+        .s4 { top: 18%; left: 34%; animation-delay: 0.5s; }
+        .s5 { bottom: 22%; left: 22%; animation-delay: 1.9s; width: 20px; height: 20px; }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .hero-logo-box {
+            margin-bottom: 20px;
+        }
+
+        .hero-logo-box img {
+            max-height: 110px;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 10px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+
+        .badge-flash {
+            display: inline-block;
+            background: rgba(10, 25, 47, 0.65);
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            padding: 8px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+        }
+
+        .badge-flash::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.65), transparent);
+            transform: skewX(-25deg);
+            animation: shineSweep 2.8s infinite;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.3rem);
+            font-weight: 900;
+            line-height: 1.35;
+            margin-bottom: 18px;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85), 0 2px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-content h1 span {
+            color: var(--secondary);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 35px;
+            line-height: 1.8;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.95);
+            font-weight: 500;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-main {
+            background: var(--whatsapp);
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45);
+            transition: 0.3s;
+        }
+
+        .btn-main::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.75), transparent);
+            transform: skewX(-25deg);
+            animation: shineSweep 2.4s infinite;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: rgba(10, 25, 47, 0.65);
+            border: 2px solid #fff;
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: var(--dark);
+        }
+
+        /* قسم الخدمات بالصور */
+        .services {
+            padding: 80px 5%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.3rem;
+            color: var(--dark);
+            font-weight: 900;
+        }
+
+        .section-title p {
+            color: #64748b;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+            border: 1px solid #e2e8f0;
+            transition: 0.35s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary);
+            box-shadow: 0 18px 40px rgba(0, 102, 204, 0.15);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            background: #e2e8f0;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.07);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(10, 25, 47, 0.85);
+            color: var(--secondary);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .card p {
+            color: #475569;
+            line-height: 1.7;
+            font-size: 0.98rem;
+            margin-bottom: 18px;
+        }
+
+        .card-link {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-link:hover {
+            color: var(--secondary);
+        }
+
+        /* بانر الدعوة للتواصل */
+        .banner-cta {
+            background: linear-gradient(45deg, var(--dark), var(--primary));
+            color: #fff;
+            padding: 60px 5%;
+            text-align: center;
+            margin: 20px 5% 60px;
+            border-radius: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .banner-cta p {
+            margin-bottom: 28px;
+            font-size: 1.15rem;
+            color: #cbd5e1;
+        }
+
+        .ltr-num {
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* الأزرار العائمة */
+        .floating-actions {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        .float-btn {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.7rem;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .float-whatsapp {
+            background-color: var(--whatsapp);
+            animation: whatsappFlash 1.8s infinite;
+        }
+
+        .float-call {
+            background-color: var(--primary);
+            animation: flashPulse 2.2s infinite;
+        }
+
+        .float-whatsapp::before {
+            content: "تواصل واتساب الآن";
+            position: absolute;
+            left: 75px;
+            background: #fff;
+            color: var(--dark);
+            padding: 7px 15px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+        }
+
+        footer {
+            background: var(--dark);
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .float-whatsapp::before {
+                display: none;
+            }
+            .logo-text {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo-container">
+            <img src="logo.png" alt="شعار مؤسسة الريمي للنظافة واللمعان" class="logo-img">
+            <div class="logo-text">
+                مؤسسة الريمي
+                <span>للنظافة واللمعان وتأجير الرافعات</span>
+            </div>
+        </a>
+        <a href="tel:+966537150528" class="header-btn">اتصل الآن</a>
+    </header>
+
+    <section class="hero-banner">
+        <div class="sparkle-dot s1"></div>
+        <div class="sparkle-dot s2"></div>
+        <div class="sparkle-dot s3"></div>
+        <div class="sparkle-dot s4"></div>
+        <div class="sparkle-dot s5"></div>
+
+        <div class="hero-content">
+            <div class="hero-logo-box">
+                <img src="logo.png" alt="مؤسسة الريمي للنظافة واللمعان">
+            </div>
+            <div class="badge-flash">✨ خدمة سريعة وأحدث معدات الرفع الهيدروليكية</div>
+            <h1>تنظيف <span>واجهات الأبراج الزجاجية</span> والمعارض وتأجير سيارات الرافعات</h1>
+            <p>مؤسسة الريمي للنظافة واللمعان تقدم حلولاً متكاملة لتنظيف وتلميع واجهات الأبراج والمعارض والأرضيات، مع توفير أسطول سيارات برافعات هيدروليكية مجهزة للعمال بأعلى معايير الأمان.</p>
+            <div class="cta-group">
+                <a href="https://wa.me/966537150528?text=مرحباً%20مؤسسة%20الريمي،%20أرغب%20في%20طلب%20عرض%20سعر" target="_blank" class="btn-main">
+                    <span>💬</span> اطلب عرض سعر عبر واتساب
+                </a>
+                <a href="tel:+966537150528" class="btn-secondary">
+                    <span>📞</span> اتصل بنا مباشرة
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="section-title">
+            <h2>خدمات مؤسسة الريمي المتكاملة</h2>
+            <p>جودة عالية، عمالة محترفة، ومعدات حديثة تضمن لك أفضل النتائج</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <span class="card-badge">تأجير وتنفيذ</span>
+                    <img src="crane-truck.jpg" alt="تأجير سيارات برافعات للعمال وتنظيف الأبراج">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>تأجير سيارات برافعات للعمال</h3>
+                        <p>تأجير سيارات مجهزة برافعات هيدروليكية حديثة (مان ليفت / سلة علوية) بارتفاعات متعددة لرفع العمال بأمان تام لأعمال التنظيف والصيانة والتركيب.</p>
+                    </div>
+                    <a href="https://wa.me/966537150528?text=استفسار%20عن%20تأجير%20سيارة%20برافعة" target="_blank" class="card-link">احجز الرافعة الآن ←</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <span class="card-badge">ارتفاعات شاهقة</span>
+                    <img src="tower-glass.jpg" alt="تنظيف واجهات الأبراج الزجاجية">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>تنظيف واجهات الأبراج الزجاجية</h3>
+                        <p>تنظيف وتلميع الواجهات الزجاجية والكلادينج للأبراج والمباني المرتفعة بواسطة فنيين متخصصين ومعدات أمان معتمدة تضمن لمعاناً فائقاً.</p>
+                    </div>
+                    <a href="https://wa.me/966537150528?text=استفسار%20عن%20تنظيف%20واجهة%20برج" target="_blank" class="card-link">اطلب معاينة ←</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <span class="card-badge">لمعان فائق</span>
+                    <img src="showroom-glass.jpg" alt="تنظيف واجهات المعارض والمطاعم">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>تنظيف واجهات المعارض والمحلات</h3>
+                        <p>إزالة الأتربة والبقع عن الواجهات الزجاجية للمعارض التجارية والمطاعم والفنادق بمواد تلميع احترافية تمنح واجهتك جاذبية وبريقاً دائماً.</p>
+                    </div>
+                    <a href="https://wa.me/966537150528?text=استفسار%20عن%20تنظيف%20واجهة%20معرض" target="_blank" class="card-link">احجز الخدمة ←</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <span class="card-badge">جلي وتلميع</span>
+                    <img src="floor-polishing.jpg" alt="تنظيف وجلي وتلميع الأرضيات">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>تنظيف وجلي الأرضيات</h3>
+                        <p>غسيل وجلي وتلميع أرضيات الرخام والبورسلين والجرانيت للمعارض والمباني التجارية باستخدام أحدث ماكينات التلميع لإعادة بريقها الأصلي.</p>
+                    </div>
+                    <a href="https://wa.me/966537150528?text=استفسار%20عن%20جلي%20وتلميع%20الأرضيات" target="_blank" class="card-link">اطلب عرض سعر ←</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner-cta">
+        <h2>هل تحتاج إلى معاينة مجانية أو حجز رافعة؟</h2>
+        <p>فريق مؤسسة الريمي جاهز لخدمتكم على مدار الساعة وبأسعار تنافسية للشركات والأفراد</p>
+        <a href="tel:+966537150528" class="btn-main" style="display: inline-flex;">
+            <span>📞</span> تواصل الآن: <span class="ltr-num">053 715 0528</span>
+        </a>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 - مؤسسة الريمي للنظافة واللمعان وتأجير الرافعات</p>
+    </footer>
+
+    <div class="floating-actions">
+        <a href="https://wa.me/966537150528?text=مرحباً%20مؤسسة%20الريمي،%20أحتاج%20استفسار%20عن%20خدماتكم" target="_blank" class="float-btn float-whatsapp" title="تواصل عبر واتساب">
+            💬
+        </a>
+        <a href="tel:+966537150528" class="float-btn float-call" title="اتصال مباشر">
+            📞
+        </a>
+    </div>
+
+</body>
+</html>
